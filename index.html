@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Pterodactyl - BY IkramDev</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .ram-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .ram-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 10px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .ram-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .ram-btn.active {
+            background-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .status-panel {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .status-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            margin: 0 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .status-card:first-child {
+            margin-left: 0;
+        }
+        
+        .status-card:last-child {
+            margin-right: 0;
+        }
+        
+        .status-card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .status-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .ram-buttons {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .status-panel {
+                flex-direction: column;
+            }
+            
+            .status-card {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Panel Pterodactyl</h1>
+            <p>Kelola alokasi RAM untuk server Anda</p>
+        </header>
+        
+        <div class="card">
+            <h2>Pilih Alokasi RAM</h2>
+            <p>Pilih jumlah RAM yang ingin Anda alokasikan untuk server:</p>
+            
+            <div class="ram-buttons">
+                <button class="ram-btn" data-ram="1">1GB</button>
+                <button class="ram-btn" data-ram="2">2GB</button>
+                <button class="ram-btn" data-ram="3">3GB</button>
+                <button class="ram-btn" data-ram="4">4GB</button>
+                <button class="ram-btn" data-ram="5">5GB</button>
+                <button class="ram-btn" data-ram="6">6GB</button>
+                <button class="ram-btn" data-ram="7">7GB</button>
+                <button class="ram-btn" data-ram="8">8GB</button>
+                <button class="ram-btn" data-ram="9">9GB</button>
+                <button class="ram-btn" data-ram="10">10GB</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Konfigurasi Panel</h2>
+            
+            <div class="form-group">
+                <label for="domain">Domain Panel:</label>
+                <input type="text" id="domain" class="form-control" placeholder="Masukkan domain panel Pterodactyl">
+            </div>
+            
+            <div class="form-group">
+                <label for="apikey">API Key:</label>
+                <input type="password" id="apikey" class="form-control" placeholder="Masukkan API Key">
+            </div>
+            
+            <div class="form-group">
+                <label for="capikey">Client API Key:</label>
+                <input type="password" id="capikey" class="form-control" placeholder="Masukkan Client API Key">
+            </div>
+            
+            <button id="saveConfig" class="btn btn-success">Simpan Konfigurasi</button>
+        </div>
+        
+        <div class="status-panel">
+            <div class="status-card">
+                <h3>RAM Terpilih</h3>
+                <div class="status-value" id="selectedRam">-</div>
+            </div>
+            
+            <div class="status-card">
+                <h3>Status Koneksi</h3>
+                <div class="status-value" id="connectionStatus">Tidak Terhubung</div>
+            </div>
+            
+            <div class="status-card">
+                <h3>Server Aktif</h3>
+                <div class="status-value" id="activeServers">0</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Panel Pterodactyl &copy; 2023 - Dibuat untuk memudahkan manajemen server</p>
+        </footer>
+    </div>
+
+    <script>
+        // Variabel global
+        let global = {
+            domain: "https://novaaganteng.raflyhosting.my.id",
+            apikey: "ptla_A8c1owz9brjaGHepUhK7fuLLF77lwBegwS5jy5qCImI",
+            capikey: "ptlc_riy4oRKjpNOgsc3dPoEzzZy8VoInv5tNJ2laxrXuQOD"
+        };
+        
+        // DOM Elements
+        const ramButtons = document.querySelectorAll('.ram-btn');
+        const domainInput = document.getElementById('domain');
+        const apikeyInput = document.getElementById('apikey');
+        const capikeyInput = document.getElementById('capikey');
+        const saveConfigBtn = document.getElementById('saveConfig');
+        const selectedRamElement = document.getElementById('selectedRam');
+        const connectionStatusElement = document.getElementById('connectionStatus');
+        const activeServersElement = document.getElementById('activeServers');
+        
+        // Event Listeners
+        ramButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Hapus kelas active dari semua tombol
+                ramButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Tambahkan kelas active ke tombol yang diklik
+                this.classList.add('active');
+                
+                // Tampilkan RAM yang dipilih
+                const ramValue = this.getAttribute('data-ram');
+                selectedRamElement.textContent = ramValue + ' GB';
+                
+                // Simpan ke localStorage
+                localStorage.setItem('selectedRam', ramValue);
+            });
+        });
+        
+        saveConfigBtn.addEventListener('click', function() {
+            // Simpan konfigurasi ke variabel global
+            global.domain = domainInput.value;
+            global.apikey = apikeyInput.value;
+            global.capikey = capikeyInput.value;
+            
+            // Simpan ke localStorage
+            localStorage.setItem('pterodactylConfig', JSON.stringify(global));
+            
+            // Update status koneksi
+            if (global.domain && global.apikey) {
+                connectionStatusElement.textContent = 'Terhubung';
+                connectionStatusElement.style.color = '#2ecc71';
+                
+                // Simulasi server aktif (dalam implementasi nyata, ini akan mengambil data dari API)
+                activeServersElement.textContent = Math.floor(Math.random() * 5) + 1;
+            }
+            
+            alert('Konfigurasi berhasil disimpan!');
+        });
+        
+        // Load konfigurasi dari localStorage saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            // Load konfigurasi
+            const savedConfig = localStorage.getItem('pterodactylConfig');
+            if (savedConfig) {
+                global = JSON.parse(savedConfig);
+                domainInput.value = global.domain;
+                apikeyInput.value = global.apikey;
+                capikeyInput.value = global.capikey;
+                
+                if (global.domain && global.apikey) {
+                    connectionStatusElement.textContent = 'Terhubung';
+                    connectionStatusElement.style.color = '#2ecc71';
+                }
+            }
+            
+            // Load RAM yang dipilih
+            const savedRam = localStorage.getItem('selectedRam');
+            if (savedRam) {
+                selectedRamElement.textContent = savedRam + ' GB';
+                
+                // Set tombol yang sesuai sebagai aktif
+                ramButtons.forEach(button => {
+                    if (button.getAttribute('data-ram') === savedRam) {
+                        button.classList.add('active');
+                    }
+                });
+            }
+            
+            // Simulasi server aktif
+            activeServersElement.textContent = Math.floor(Math.random() * 5) + 1;
+        });
+    </script>
+</body>
+</html>
